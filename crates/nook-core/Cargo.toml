@@ -1,0 +1,9 @@
+[package]
+name = "nook-core"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+serde = { version = "1.0.230", features = ["derive"] }
+thiserror = "2.0.21"
