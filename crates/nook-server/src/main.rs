@@ -100,13 +100,17 @@ async fn auth(State(token): State<Arc<String>>, req: Request, next: Next) -> Res
 
 #[tokio::main]
 async fn main() {
-    let path = std::env::var("NOOK_DB").expect("NOOK_DB (DB 파일 경로)를 지정하세요");
+    let path = std::env::var("NOOK_DB").unwrap_or_else(|_| "data/nook.db".into());
+    let db_path = std::path::Path::new(&path);
+    if let Some(parent) = db_path.parent().filter(|p| !p.as_os_str().is_empty()) {
+        std::fs::create_dir_all(parent).expect("DB 디렉터리 생성 실패");
+    }
     let token = std::env::var("NOOK_TOKEN").expect("NOOK_TOKEN을 지정하세요");
     assert!(token.len() >= 16, "NOOK_TOKEN은 16자 이상이어야 합니다");
     let addr = std::env::var("NOOK_ADDR").unwrap_or_else(|_| match std::env::var("PORT") {
         Ok(port) => format!("0.0.0.0:{port}"),
         Err(_) => "127.0.0.1:8080".into(),
-});
+    });
     let conn = nook_core::db::init(std::path::Path::new(&path)).expect("db init failed");
     let db: Db = Arc::new(Mutex::new(conn));
 

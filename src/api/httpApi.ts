@@ -4,13 +4,13 @@ export const isTauri = "__TAURI_INTERNALS__" in window;
 
 const SERVER_KEY = "nook:server";
 const TOKEN_KEY = "nook:token";
+const RAILWAY_URL = "https://nook-production-06902c62.up.railway.app";
 
 function defaultServer() {
-  if (import.meta.env.VITE_API_URL)
-    return import.meta.env.VITE_API_URL as string;
-  // 앱이나 vite dev는 화면 출처가 서버와 다르므로 절대 주소가 필요
-  if (isTauri || import.meta.env.DEV) return "http://127.0.0.1:8080";
-  return ""; // 서버가 화면을 함께 서빙하는 웹: 같은 출처
+  // nook-server가 화면을 함께 서빙하는 웹 환경: 항상 같은 출처 사용
+  if (!isTauri && !import.meta.env.DEV) return "";
+  // Tauri 앱 또는 vite dev: 환경변수가 있으면 우선, 없으면 Railway 기본값
+  return (import.meta.env.VITE_API_URL as string) || RAILWAY_URL;
 }
 
 export const getServer = () =>

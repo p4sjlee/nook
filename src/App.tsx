@@ -6,7 +6,7 @@ import { useNotes } from "./hooks/useNotes";
 export default function App() {
   const {
     notes,
-    selected,Z
+    selected,
     selectedId,
     setSelectedId,
     query,
