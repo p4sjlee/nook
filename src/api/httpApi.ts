@@ -9,7 +9,7 @@ function defaultServer() {
   if (import.meta.env.VITE_API_URL)
     return import.meta.env.VITE_API_URL as string;
   // 앱이나 vite dev는 화면 출처가 서버와 다르므로 절대 주소가 필요
-  if (isTauri || import.meta.env.DEV) return "http://127.0.0.1:3000";
+  if (isTauri || import.meta.env.DEV) return "http://127.0.0.1:8080";
   return ""; // 서버가 화면을 함께 서빙하는 웹: 같은 출처
 }
 

@@ -103,8 +103,10 @@ async fn main() {
     let path = std::env::var("NOOK_DB").expect("NOOK_DB (DB 파일 경로)를 지정하세요");
     let token = std::env::var("NOOK_TOKEN").expect("NOOK_TOKEN을 지정하세요");
     assert!(token.len() >= 16, "NOOK_TOKEN은 16자 이상이어야 합니다");
-    let addr = std::env::var("NOOK_ADDR").unwrap_or_else(|_| "127.0.0.1:3000".into());
-
+    let addr = std::env::var("NOOK_ADDR").unwrap_or_else(|_| match std::env::var("PORT") {
+        Ok(port) => format!("0.0.0.0:{port}"),
+        Err(_) => "127.0.0.1:8080".into(),
+});
     let conn = nook_core::db::init(std::path::Path::new(&path)).expect("db init failed");
     let db: Db = Arc::new(Mutex::new(conn));
 
